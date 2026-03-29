@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Editor</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+  }
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+  }
+  .controls {
+    width: 250px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px #ccc;
+  }
+  .controls h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  input, select, button {
+    width: 210px;
+    margin-top: 5px;
+  }
+  input[type="range"] { width: 210px; }
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover { background: #0056b3; }
+  .canvas-area {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 8px #ccc;
+    padding: 10px;
+  }
+  canvas {
+    border: 1px solid #ccc;
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="controls">
+    <h2>Edit Image</h2>
+
+    <label>Upload Image</label>
+    <input type="file" id="upload" accept="image/*">
+
+    <label>Brightness</label>
+    <input type="range" id="brightness" min="0" max="200" value="100">
+
+    <label>Contrast</label>
+    <input type="range" id="contrast" min="0" max="200" value="100">
+
+    <label>Saturation</label>
+    <input type="range" id="saturate" min="0" max="200" value="100">
+
+    <label>Blur</label>
+    <input type="range" id="blur" min="0" max="10" value="0">
+
+    <label>Transparency</label>
+    <input type="range" id="opacity" min="0" max="100" value="100">
+
+    <hr>
+
+    <label>Mask Type</label>
+    <select id="maskType">
+      <option value="none">None</option>
+      <option value="circle">Circle</option>
+      <option value="rectangle">Rectangle</option>
+    </select>
+
+    <label>Mask Size</label>
+    <input type="range" id="maskSize" min="50" max="400" value="200">
+
+    <hr>
+
+    <label>Add Text</label>
+    <input type="text" id="textInput" placeholder="Enter text">
+
+    <label>Font</label>
+    <select id="fontFamily">
+      <option>Arial</option>
+      <option>Verdana</option>
+      <option>Times New Roman</option>
+      <option>Courier New</option>
+      <option>Georgia</option>
+    </select>
+
+    <label>Font Size</label>
+    <input type="number" id="fontSize" min="10" max="100" value="24">
+
+    <label>Font Color</label>
+    <input type="color" id="fontColor" value="#ff0000">
+
+    <button id="addTextBtn">Add Text</button>
+    <button id="download">Download Image</button>
+  </div>
+
+  <div class="canvas-area">
+    <canvas id="canvas" width="600" height="400"></canvas>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const upload = document.getElementById('upload');
+  const addTextBtn = document.getElementById('addTextBtn');
+  const textInput = document.getElementById('textInput');
+  const fontFamily = document.getElementById('fontFamily');
+  const fontSize = document.getElementById('fontSize');
+  const fontColor = document.getElementById('fontColor');
+  const download = document.getElementById('download');
+
+  const brightness = document.getElementById('brightness');
+  const contrast = document.getElementById('contrast');
+  const saturate = document.getElementById('saturate');
+  const blur = document.getElementById('blur');
+  const opacity = document.getElementById('opacity');
+
+  const maskType = document.getElementById('maskType');
+  const maskSize = document.getElementById('maskSize');
+
+  let img = new Image();
+  let texts = [];
+  let dragTarget = null;
+  let selectedText = null;
+  let offsetX, offsetY;
+
+  upload.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => (img.src = event.target.result);
+    reader.readAsDataURL(file);
+  });
+
+  img.onload = function () {
+    const maxW = 600, maxH = 400;
+    let w = img.width, h = img.height;
+    const ratio = Math.min(maxW / w, maxH / h, 1);
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    drawCanvas();
+  };
+
+  function drawCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    
+    if (maskType.value !== "none") {
+      ctx.save();
+      ctx.beginPath();
+      if (maskType.value === "circle") {
+        const r = parseInt(maskSize.value);
+        ctx.arc(canvas.width / 2, canvas.height / 2, r, 0, Math.PI * 2);
+      } else if (maskType.value === "rectangle") {
+        const s = parseInt(maskSize.value);
+        ctx.rect((canvas.width - s) / 2, (canvas.height - s) / 2, s, s);
+      }
+      ctx.clip();
+    }
+
+    ctx.filter = `
+      brightness(${brightness.value}%)
+      contrast(${contrast.value}%)
+      saturate(${saturate.value}%)
+      blur(${blur.value}px)
+      opacity(${opacity.value / 100})
+    `;
+    if (img.src) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.filter = 'none';
+
+    if (maskType.value !== "none") ctx.restore();
+
+    texts.forEach(t => {
+      ctx.font =` ${t.size}px ${t.font}`;
+      ctx.fillStyle = t.color;
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.strokeText(t.text, t.x, t.y);
+      ctx.fillText(t.text, t.x, t.y);
+
+      if (t === selectedText) {
+        const w = ctx.measureText(t.text).width;
+        ctx.strokeStyle = "black";
+        ctx.setLineDash([5, 3]);
+        ctx.strokeRect(t.x - 3, t.y - t.size, w + 6, t.size + 6);
+        ctx.setLineDash([]);
+      }
+    });
+  }
+
+  [brightness, contrast, saturate, blur, opacity, maskType, maskSize].forEach(el =>
+    el.addEventListener('input', drawCanvas)
+  );
+
+  addTextBtn.addEventListener('click', () => {
+    const textValue = textInput.value.trim();
+    if (!textValue) return;
+    const newText = {
+      text: textValue,
+      x: 50,
+      y: 50,
+      font: fontFamily.value,
+      size: parseInt(fontSize.value),
+      color: fontColor.value
+    };
+    texts.push(newText);
+    selectedText = newText;
+    drawCanvas();
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    const { offsetX: mx, offsetY: my } = e;
+    selectedText = null;
+    dragTarget = null;
+    texts.forEach(t => {
+      ctx.font = `${t.size}px ${t.font}`;
+      const w = ctx.measureText(t.text).width;
+      const h = t.size;
+      if (mx > t.x && mx < t.x + w && my < t.y && my > t.y - h) {
+        selectedText = t;
+        dragTarget = t;
+        offsetX = mx - t.x;
+        offsetY = my - t.y;
+      }
+    });
+    drawCanvas();
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (dragTarget) {
+      dragTarget.x = e.offsetX - offsetX;
+      dragTarget.y = e.offsetY - offsetY;
+      drawCanvas();
+    }
+  });
+
+  canvas.addEventListener('mouseup', () => dragTarget = null);
+
+  [fontFamily, fontSize, fontColor].forEach(el => {
+    el.addEventListener('input', () => {
+      if (selectedText) {
+        selectedText.font = fontFamily.value;
+        selectedText.size = parseInt(fontSize.value);
+        selectedText.color = fontColor.value;
+        drawCanvas();
+      }
+    });
+  });
+
+  download.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'edited-image.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+</script>
+</body>
+</html>

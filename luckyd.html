@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luck Spinner</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family:'Segoe UI', sans-serif;
+        background:#f5f5f5;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        padding: 0px;
+        }
+        /*CSS*/
+        h1 { color:#2c3e50; font-size:40px; margin-bottom: 0px; }
+        .subtitle { color:#555; margin-bottom: 35px; font-size:20px; }
+        .wheel-container { position:relative; width:400px; height:400px; max-width:100%;margin-bottom: 35px; }
+        .wheel { width:100%; height:100%; border-radius:50%; border:5px solid #fff; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+        canvas { width:100%; height:100%; border-radius:50%; }
+        .pointer {
+            position:absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #ff4757;
+            z-index: 10;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+        }
+        .center-hub{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:50px;
+            height:50px;
+            background:linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            border-radius:50%;
+            border:5px solid white;
+            z-index:3;
+            box-shadow:0 0 15px rgba(0,0,0,0.3);
+        }
+        .spin-button {
+            background:linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            color:white;
+            border:none;
+            padding:18px 45px;
+            font-size:30px;
+            font-weight:700;
+            border-radius:50px;
+            cursor:pointer;
+            box-shadow:0 8px 20px rgba(102,126,234,0.4);
+            transition:all 0.3s ease;
+            
+        }
+       
+        .result-box {
+            margin-top:35px;
+            min-height:80px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:25px;
+            border-radius:15px;
+            font-size:35px;
+            font-weight:500;
+        }
+        .result-box.show { animation:slideDown 0.4s ease; }
+        .result-box.winner { background:linear-gradient(to right, #a8edea 0%, #fed6e3 100%); color: rgba(16, 14, 24, 0.753); box-shadow: 0 10px 30px rgba(168,237,234,0.3); }
+        .result-box.loser { background:linear-gradient(to right, #dfe6e9 0%, #b2bec3 100%); color: #000000; box-shadow: 0 10px 30px rgba(178,190,195,0.3); }
+      
+      /*Animations*/
+      
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+       
+      /*Responsiveness*/ 
+        @media (max-width:600px) {
+            .wheel-container { width:300px; height: 300px; }
+            h1 { font-size:35px }
+            .result-box { font-size:30px; }
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══ PORTFOLIO NAVBAR INJECTION (no existing code changed) ═══ -->
+  <style>
+    :root {
+      --pf-bg: #0a0f1e;
+      --pf-accent: #00dcc8;
+      --pf-glow: rgba(0,220,200,0.18);
+      --pf-border: rgba(0,220,200,0.18);
+      --pf-text: #f0f4ff;
+      --pf-muted: #8b9ab8;
+    }
+    .pf-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 99999;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--pf-border);
+      background: rgba(255,255,255,0.04);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+      cursor: pointer;
+    }
+    .pf-back:hover {
+      color: var(--pf-accent);
+      border-color: var(--pf-accent);
+      background: var(--pf-glow);
+    }
+    .pf-back svg { width:14px; height:14px; fill:currentColor; }
+    .pf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pf-text);
+      letter-spacing: 0.3px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .pf-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      background: var(--pf-glow);
+      border: 1px solid var(--pf-border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pf-body-pad { padding-top: 58px !important; }
+  </style>
+  <!-- ═══ END NAVBAR CSS ═══ -->
+</head>
+<body class="pf-body-pad">
+  <!-- ═══ PORTFOLIO NAVBAR ═══ -->
+  <div class="pf-navbar">
+    <a class="pf-back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="pf-title">Wheel Spinner</span>
+    <span class="pf-badge">JS Game</span>
+  </div>
+  <!-- ═══ END NAVBAR ═══ -->
+
+    <h1>Reward Raffle</h1>
+    <p class="subtitle">Spin the wheel and see what fortune brings you!</p>
+    
+    <div class="wheel-container">
+        <div class="pointer"></div>
+        <div class="wheel">
+            <canvas id="canvas" width="500" height="500"></canvas>
+        </div>
+        <div class="center-hub"></div>
+    </div>
+
+    <button class="spin-button" id="btn" onclick="spin()">Spin the Wheel</button>
+    <div class="result-box" id="result"></div>
+
+    <script>
+        var prizes = [
+            { text: "TV", color:"red" },
+            { text: "Refrigerator", color:"blue" },
+            { text: "Smartphone", color:"maroon" },
+            { text: "Laptop", color:"green" },
+            { text: "Cash $100", color:"yellow" },
+            { text: "Better Luck\nNext Time", color:"purple" }
+        ];
+
+        var canvas = document.getElementById("canvas");
+        var ctx = canvas.getContext("2d");
+        var spinning = false;
+        var rotation = 0;
+
+        function draw() {
+            var n = prizes.length;
+            var arc = (2 * Math.PI) / n;
+            ctx.clearRect(0, 0, 500, 500);
+
+            for (var i = 0; i < n; i++) {
+                var angle = rotation + i * arc;
+                ctx.beginPath();
+                ctx.fillStyle = prizes[i].color;
+                ctx.moveTo(250, 250);
+                ctx.arc(250, 250, 250, angle, angle + arc);
+                ctx.fill();
+                ctx.strokeStyle = "#fff";
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.fillStyle = "white";
+                ctx.font = "bold 20px Arial";
+                ctx.textAlign = "center";
+                ctx.shadowColor = "rgba(0,0,0,0.6)";
+                ctx.shadowBlur = 4;
+                var textAngle = angle + arc / 2;
+                ctx.translate(250 + Math.cos(textAngle) * 155, 250 + Math.sin(textAngle) * 155);
+                ctx.rotate(textAngle + Math.PI / 2);
+                var lines = prizes[i].text.split('\n');
+                for (var j = 0; j < lines.length; j++) {
+                    ctx.fillText(lines[j], 0, (j - (lines.length - 1) / 2) * 26);
+                }
+                ctx.restore();
+            }
+        }
+
+        draw();
+
+        function spin() {
+            if (spinning) return;
+            spinning = true;
+            document.getElementById("btn").disabled = true;
+            var result = document.getElementById("result");
+            result.textContent = "";
+            result.className = "result-box";
+            
+            var arc = (2 * Math.PI) / prizes.length;
+            var total = (Math.floor(Math.random() * 4) + 6) * (2 * Math.PI) + Math.random() * (2 * Math.PI);
+            var start = rotation;
+            var startTime = null;
+
+            function animate(time) {
+                if (!startTime) startTime = time;
+                var elapsed = time - startTime;
+                var progress = Math.min(elapsed / 5500, 1);
+                var eased = 1 - Math.pow(1 - progress, 4);
+                rotation = start + total * eased;
+                draw();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    var final = rotation % (2 * Math.PI);
+                    if (final < 0) final += 2 * Math.PI;
+                    var segment = ((3 * Math.PI / 2) - final + (2 * Math.PI)) % (2 * Math.PI);
+                    var index = Math.floor(segment / arc) % prizes.length;
+                    var prize = prizes[index].text.replace('\n', ' ');
+                    
+                    setTimeout(function() {
+                        if (prize.includes("Better Luck")) {
+                            result.textContent = "Oops: "+prize;
+                            result.className = "result-box show loser";
+                        } else {
+                            result.textContent = "You Won: " + prize;
+                            result.className = "result-box show winner";
+                        }
+                        spinning = false;
+                        document.getElementById("btn").disabled = false;
+                    }, 500);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>

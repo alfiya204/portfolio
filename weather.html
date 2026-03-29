@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: #333;
+    
+    }
+
+    .weather-container {
+      background: #fff;
+      border-radius: 20px;
+      text-align: center;
+      padding: 30px 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 380px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h2 {
+      color: #0072ff;
+      margin-bottom: 15px;
+    }
+
+    .inputs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 70%;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #0072ff;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #005ad4;
+      transform: scale(1.05);
+    }
+
+    .weather-info {
+      margin-top: 25px;
+      background: #f5f7fa;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    #temp {
+      font-size:35px;
+      color: #0072ff;
+      font-weight: 600;
+    }
+
+    #desc {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-transform: capitalize;
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 18px;
+    }
+
+    .info div {
+      background: #e9f2ff;
+      border-radius: 10px;
+      padding: 10px 15px;
+      min-width: 90px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsiveness*/
+    @media (max-width: 480px) {
+      .weather-container {
+        padding: 25px 15px;
+      }
+      input {
+        width: 100%;
+      }
+      .info {
+        flex-direction: column;
+        align-items: center;
+      }
+      #temp {
+        font-size:35px;
+      }
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══ PORTFOLIO NAVBAR INJECTION (no existing code changed) ═══ -->
+  <style>
+    :root {
+      --pf-bg: #0a0f1e;
+      --pf-accent: #00dcc8;
+      --pf-accent2: #00bcd4;
+      --pf-gold: #ffd166;
+      --pf-text: #f0f4ff;
+      --pf-muted: #8b9ab8;
+      --pf-border: rgba(0,220,200,0.18);
+      --pf-glow: rgba(0,220,200,0.18);
+    }
+    .pf-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 99999;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--pf-border);
+      background: rgba(255,255,255,0.04);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+      cursor: pointer;
+    }
+    .pf-back:hover {
+      color: var(--pf-accent);
+      border-color: var(--pf-accent);
+      background: var(--pf-glow);
+    }
+    .pf-back svg { width:14px; height:14px; fill:currentColor; }
+    .pf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pf-text);
+      letter-spacing: 0.3px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .pf-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      background: var(--pf-glow);
+      border: 1px solid var(--pf-border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pf-body-pad { padding-top: 58px !important; }
+  </style>
+  <!-- ═══ END NAVBAR CSS ═══ -->
+</head>
+<body class="pf-body-pad">
+  <!-- ═══ PORTFOLIO NAVBAR ═══ -->
+  <div class="pf-navbar">
+    <a class="pf-back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="pf-title">Weather App</span>
+    <span class="pf-badge">API Fetch</span>
+  </div>
+  <!-- ═══ END NAVBAR ═══ -->
+
+  <div class="weather-container">
+    <h2>Weather API</h2>
+
+    <div class="inputs">
+      <input type="text" id="city" placeholder="Enter city" />
+      <button id="getWeather">Fetch Weather</button>
+    </div>
+
+    <div class="weather-info">
+      <h1 id="temp">--°C</h1>
+      <h3 id="desc">---</h3>
+
+      <div class="info">
+        <div>Feels like: <span id="feels">--</span></div>
+        <div>Humidity: <span id="humidity">--</span></div>
+         <div>Wind: <span id="wind">--</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiKey = "dfbb88f0123080d620d82478b00457bf"; 
+
+    document.getElementById("getWeather").addEventListener("click", () => {
+      const city = document.getElementById("city").value.trim();
+      if (city) {
+        getWeather(city);
+      } else {
+        alert("Please enter a city name");
+      }
+    });
+
+    async function getWeather(city) {
+      const url =`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === 200) {
+          document.getElementById("temp").innerText =`${data.main.temp}°C`;
+          document.getElementById("desc").innerText = data.weather[0].description;
+          document.getElementById("feels").innerText =`${data.main.feels_like}°C`;
+          document.getElementById("humidity").innerText =`${data.main.humidity}%`;         
+          document.getElementById("wind").innerText =`${data.wind.speed}kph`;
+        } else {
+          alert("City not found!");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Something went wrong. Please try again!");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6dd5fa, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 320px;
+      transition: transform 0.2s;
+    }
+
+    .calculator:hover {
+      transform: scale(1.03);
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #f1f3f6;
+      border: none;
+      border-radius: 10px;
+      font-size: 26px;
+      text-align: right;
+      padding: 10px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background-color: #28a745;
+    }
+
+    .operator:hover {
+      background-color: #1e7e34;
+    }
+
+    .equal {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .equal:hover {
+      background-color: #e0a800;
+    }
+
+    .clear {
+      background-color: #dc3545;
+    }
+
+    .clear:hover {
+      background-color: #b02a37;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══ PORTFOLIO NAVBAR INJECTION (no existing code changed) ═══ -->
+  <style>
+    :root {
+      --pf-bg: #0a0f1e;
+      --pf-accent: #00dcc8;
+      --pf-accent2: #00bcd4;
+      --pf-gold: #ffd166;
+      --pf-text: #f0f4ff;
+      --pf-muted: #8b9ab8;
+      --pf-border: rgba(0,220,200,0.18);
+      --pf-glow: rgba(0,220,200,0.18);
+    }
+    .pf-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 99999;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--pf-border);
+      background: rgba(255,255,255,0.04);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+      cursor: pointer;
+    }
+    .pf-back:hover {
+      color: var(--pf-accent);
+      border-color: var(--pf-accent);
+      background: var(--pf-glow);
+    }
+    .pf-back svg { width:14px; height:14px; fill:currentColor; }
+    .pf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pf-text);
+      letter-spacing: 0.3px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .pf-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      background: var(--pf-glow);
+      border: 1px solid var(--pf-border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pf-body-pad { padding-top: 58px !important; }
+  </style>
+  <!-- ═══ END NAVBAR CSS ═══ -->
+</head>
+<body class="pf-body-pad">
+  <!-- ═══ PORTFOLIO NAVBAR ═══ -->
+  <div class="pf-navbar">
+    <a class="pf-back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="pf-title">Simple Calculator</span>
+    <span class="pf-badge">JS App</span>
+  </div>
+  <!-- ═══ END NAVBAR ═══ -->
+
+
+  <div class="calculator">
+    <input type="text" id="display" class="display" readonly placeholder="0">
+    <div class="buttons">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendOperator('/')">÷</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendOperator('*')">×</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendOperator('-')">−</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="appendOperator('+')">+</button>
+
+      <button style="grid-column: span 4;" class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let lastInput = '';
+    let operators = ['+', '-', '*', '/'];
+
+    function appendValue(value) {
+      if (display.value === '0' || display.value === 'Error') {
+        display.value = value;
+      } else {
+        display.value += value;
+      }
+      lastInput = value;
+    }
+
+    function appendOperator(operator) {
+      if (display.value === '' || operators.includes(lastInput)) {
+        return; // Prevent multiple or leading operators
+      }
+      display.value += operator;
+      lastInput = operator;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+      lastInput = '';
+    }
+
+    function calculate() {
+      try {
+        // Prevent trailing operators
+        if (operators.includes(display.value.slice(-1))) {
+          display.value = 'Error';
+          return;
+        }
+        display.value = eval(display.value);
+      } catch {
+        display.value = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>

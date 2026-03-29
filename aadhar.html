@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadhaar Enrolment / Update Form (Adult – 18+)</title>
+<style>
+h1{
+border-left:8px solid brown;
+border-radius:10px;
+color:black;
+background-color:beige;
+text-align:center;
+font-size:24px;
+}
+body{
+font-family:Arial,sans-serif;
+padding:50px;
+margin:50px;
+border:2px solid black;
+border-radius:20px;
+max-width:100%;
+}
+form{
+font-size:14px;
+}
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 3px solid red;
+margin-bottom: 15px;
+ }
+div.fixed{
+position:fixed;
+top:0;
+width:100%;
+border:3px solid grey;
+background-color:black;
+color:white;
+}
+button:hover{
+border:0px;
+border-radius:2px;
+padding:10px;
+cursor:pointer;
+}
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"],input[type="number"],select,textarea{
+padding:9px;
+border:1px solid ;
+border-radius:8px;
+background:white;
+}
+legend{
+padding:0 8px;
+font-weight:500;
+color:black;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══ PORTFOLIO NAVBAR INJECTION (no existing code changed) ═══ -->
+  <style>
+    :root {
+      --pf-bg: #0a0f1e;
+      --pf-accent: #00dcc8;
+      --pf-accent2: #00bcd4;
+      --pf-gold: #ffd166;
+      --pf-text: #f0f4ff;
+      --pf-muted: #8b9ab8;
+      --pf-border: rgba(0,220,200,0.18);
+      --pf-glow: rgba(0,220,200,0.18);
+    }
+    .pf-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 99999;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--pf-border);
+      background: rgba(255,255,255,0.04);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+      cursor: pointer;
+    }
+    .pf-back:hover {
+      color: var(--pf-accent);
+      border-color: var(--pf-accent);
+      background: var(--pf-glow);
+    }
+    .pf-back svg { width:14px; height:14px; fill:currentColor; }
+    .pf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pf-text);
+      letter-spacing: 0.3px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .pf-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      background: var(--pf-glow);
+      border: 1px solid var(--pf-border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pf-body-pad { padding-top: 58px !important; }
+  </style>
+  <!-- ═══ END NAVBAR CSS ═══ -->
+</head>
+<header>
+<img src="emb2.jpg" alt="National Emblem" width="90px" height="90px">
+<div>
+<p><b>Unique Identification Authority of India</b><br>
+         Government of India</p>
+</div>
+<img src="logo.png" alt="Aadhaar Logo" width="90px" height="90px">
+</div>
+</header>
+<body class="pf-body-pad">
+  <!-- ═══ PORTFOLIO NAVBAR ═══ -->
+  <div class="pf-navbar">
+    <a class="pf-back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="pf-title">Aadhaar Enrolment Form</span>
+    <span class="pf-badge">Gov Form</span>
+  </div>
+  <!-- ═══ END NAVBAR ═══ -->
+
+<h1>AADHAAR ENROLMENT / UPDATE FORM (ADULT-Residents  18 Years and above)</h1>
+<form>
+<div class="fixed">
+<em>Please fill in CAPITAL letters. Fields marked with * are required. Keep your Aadhaar always updated for enhanced ease of living.</em>
+</div>
+<!-- 1. Type of Enrolment -->
+<fieldset>
+<legend><strong>1.Type of Enrolment</strong></legend><br>
+<input type="radio" id="enrolment" name="application" value="New Enrolment" >
+ <label for="enrolment">New Enrolment</label>
+ <input type="radio" id="update" name="application" value="Update Aadhaar">
+  <label for="update">Update </label><br>
+</fieldset>
+<!-- 2. Resident / NRI -->
+<fieldset>
+<legend><strong>2. Status *</strong></legend><br>
+ <input type="radio" id="resident" name="residency" value="Resident India">
+  <label for="resident">Resident India</label>
+ <input type="radio" id="nonresident" name="residency" value="Non-Resident India">
+ <label for="nonresident">Non-Resident India(NRI)</label><br>
+ </fieldset>
+<!-- 3. In case of Update -->
+<fieldset>
+<legend><strong>3. In case of Update</strong></legend><br>
+<label for="quantity">Aadhaar Number (UID)</label>
+<input  type="text" id="quantity" name="quantity" maxlength="14" pattern=[0-9]{4}-[0-9]{4}-[0-9]{4}   placeholder="12-digit"><br>
+<input type="checkbox" id="upd_bio" name="service" value="biometric"> 
+<label for="upd_bio">Biometric Update (Photo + Fingerprints + Iris)</label>
+<input type="checkbox" id="upd_mob" name="service" value="mobile"> 
+<label for="upd_mob">Mobile</label>
+<input type="checkbox" id="upd_eml" name="service" value="email" > 
+<label for="upd_eml">Email</label>
+<input type="checkbox" id="upd_dob"  name="service" value="dob" > 
+<label for="upd_dob">Date of Birth</label>
+<input type="checkbox"  id="upd_add" name="service" value="address"> 
+<label for="upd_add">Address</label>
+<input type="checkbox" id="upd_nam"  name="service" value="name"> 
+<label for="upd_nam">Name</label>
+<input type="checkbox"  id="upd_gdr" name="service" value="gender"> 
+<label for="upd_gdr">Gender</label>
+<input type="checkbox" id="upd_doc" name="service" value="document">
+<label for="upd_doc"> Document Update</label>
+<input type="checkbox"  id="upd_lang" name="service" value="language">
+<label for="upd_lang">Language only Update</label>
+</fieldset>
+<!-- 4–6. Name, Gender, DOB/Age -->
+<fieldset>
+<legend><strong>4.Name (as per POI document)</strong> </legend><br>
+<input type="text" name="name" required placeholder="FULL NAME" autocomplete="on">
+</fieldset>
+<fieldset>
+<legend><strong>5.Gender *:</strong></legend><br>
+<input type="radio" id="male" name="gender" value="male">
+<label for="male">Male</label>
+<input type="radio" id="female" name="gender" value="female">
+<label for="female">Female</label>
+<input type="radio" id="other" name="gender" value="other">
+<label for="other">Others</label>
+</fieldset>
+<fieldset>
+<legend><strong>6.Age,dob:</strong></legend><br>
+<label for="age">Age </label>
+<input type="number" id="age" name="age"  min="18" max="110" maxlength="3"  size="3" >
+<label for="dob">Date of Birth</label>
+<input type="date" name="dob" value="dob" min="1900-01-01" max="2024-12-31">
+<input type="radio"  id="apprx" name="dob" value="approximate">
+<label for="apprx"> Approximate</label>
+<input type="radio" id="dec" name="dob" value="declared"> 
+<label for="dec"> Declared</label>
+<input type="radio" id="ver" name="dob" value="verified">
+<label for="ver"> Verified</label>
+ </fieldset>
+<!-- 7. Address -->
+<fieldset>
+<legend><strong>7.Address(as per POI)*</strong></legend>
+<table>
+<tr>
+<td><label for="house">House No. / Bldg / Apt:</label></td>
+<td><input type="text" id="house" name="house"></td>
+<td><label for="street">Street / Road / Lane:</label></td>
+<td><input type="text" id="street" name="street"></td>
+</tr>
+<tr>
+<td><label for="locality">Area / Locality / Sector:</label></td>
+<td><input type="text" id="locality" name="locality"></td>
+<td><label for="village">Village / Town / City:</label></td>
+<td><input type="text" id="village" name="village"></td>
+</tr>
+<tr>
+<td><label for="mobile">Mobile No:</label></td>
+ <td><input type="tel" id="mobile" name="mobile"  maxlength="10"></td>
+<td><label for="district">District:</label></td>
+<td><input type="text" id="district" name="district"></td>
+</tr>
+<tr>
+<td><label for="state">State:</label></td>
+ <td><input type="text" id="state" name="state"></td>
+<td><label for="pincode">PIN Code (Mandatory):</label></td>
+<td><input type="text" id="pincode" name="pincode" maxlength="6" >
+</td>
+</tr>
+</table>
+</fieldset>
+</fieldset>
+<!-- 8. Document based enrolment-->
+<fieldset>
+<legend><strong>8. Document based enrolment</strong><small>(Write names of the documents produced.Refer UIDAI website for document lists</small></legend><br>
+<input type="checkbox" name="basis" value="poi"> POI (Proof of Identity)
+<input type="checkbox" name="basis" value="poa"> POA (Proof of Address)
+<input type="checkbox" name="basis" value="dob"> DOB (Proof of Birth)
+<input type="checkbox" name="basis" value="por"> POR (Proof of Relationship)
+</fieldset>
+<!-- 9. HoF Based Enrolment -->
+<fieldset>
+ <legend><strong>9. HoF Based Enrolment</strong></legend><br>
+<label>HoF Relation:</label>
+<input type="radio" id="ftr" name="hof" value="father"> 
+<label for="ftr">Father</label>
+<input type="radio" id="mtr"  name="hof" value="mother">
+<label for="mtr">Mother</label>
+<input type="radio"  id="gdn" name="hof" value="guardian"> 
+<label for="gdn">Guardian</label>
+<input type="radio" id="hbd"  name="hof" value="husband"> 
+<label for="hbd">Husband</label>
+<input type="radio"  id="wf" name="hofRel" value="wife"> 
+<label for="wf">Wife</label>
+<input type="radio"  id="otrs" name="hofRel" value="other"> 
+<label for="otrs">Other </label><br><br>
+<label for="Aadhaar">HoF’s Aadhaar No.:</label>
+<input type="text" name="hofAadhaar" inputmode="numeric"  maxlength="12" placeholder="12-digit"><br><br>
+<label for="Name">HoF’s Name</label>
+<input type="text" name="hof" placeholder="Name of HoF">
+<input type="checkbox" name="hof" value="poi"> POI
+<input type="checkbox" name="hof" value="poa"> POA
+<input type="checkbox" name="hof" value="dob"> DOB
+<input type="checkbox" name="hof" value="por"> POR
+<p>I hereby confirm the identity of the resident and agree to share my address voluntarily.<p>
+</fieldset>
+<!-- 10. Demographic / Document Update -->
+<fieldset>
+<legend><strong>10. Demographic / Document Update.<small>(Write names of documents produced .Refer UIDAI website for list of documents)</small></strong></legend><br>
+<input type="checkbox" name="Docs" value="poi"> POI (Proof of Identity)
+<input type="checkbox" name="Docs" value="poa"> POA (Proof of Address)
+<input type="checkbox" name="Docs" value="dob"> DOB (Proof of Birth)
+<input type="checkbox" name="Docs" value="por"> POR (Proof of Relationship)
+</fieldset>
+<!-- Declarations -->
+<fieldset>
+<legend>Declarations</legend>
+<ol>
+<li>I give consent to sharing my identity information and supporting documents with government agencies for verification as a prerequisite for generation/updating of Aadhaar.</li>
+<li>I understand my identity information may be provided to an agency only with my consent during authentication or as per the Aadhaar Act and Regulations. I have a right to access my identity information (except core biometrics) following UIDAI procedure.</li>
+<li>I confirm the information/documents submitted are correct to the best of my knowledge. If found incorrect/fraudulent/false, legal action may be initiated as per the Aadhaar Act, 2016 and applicable rules.</li>
+</ol>
+<label for="appSign">Applicant’s Signature / Thumb Impression</label>
+<input type="text" name="appSign" placeholder="Type name to e-sign">
+<label for="verifierSign">Verifier’s Name & Stamp</label>
+<input type="text" name="verifierSign" placeholder="(if stamp is not available)">
+</fieldset>
+<fieldset>
+<legend>For Enrolment Agency Use Only</legend>
+<label for="enrolDate">Date & Time of Enrolment</label>
+<input type="datetime-local" name="enrolDate" min="2025-09-01"><br>
+</fieldset>
+<small><strong><em>Note:</strong> In case of incapacitated person, the signature will be done by Legal Guardian of Incapacitated Person.<br>
+ In case of NRI, only valid Passport will be accepted as POI. PIN Code & Post Office are mandatory.</em></small><br><br>
+<!--Buttons-->
+<button type="reset" >Clear</button>
+<button type="submit" >Submit</button>
+  </form>
+</body>
+</html>

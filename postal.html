@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postal API Fetching</title>
+  <style>
+    body {
+      font-family: "Nunito", "Segoe UI", sans-serif;
+      background: #ffffff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 90%;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid #eee;
+    }
+
+    .container:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 24px;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      outline: none;
+      transition: all 0.25s ease;
+      background-color: #fafafa;
+      color: #333;
+    }
+
+    input:focus {
+      border-color: #4b9fff;
+      box-shadow: 0 0 8px rgba(75, 159, 255, 0.3);
+      background-color: #fff;
+    }
+
+    button {
+      background: #4b9fff;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-left: 10px;
+      transition: 0.25s ease;
+      box-shadow: 2px 2px 8px rgba(75, 159, 255, 0.3);
+    }
+
+    button:hover {
+      background: #007bff;
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 12px rgba(75, 159, 255, 0.4);
+    }
+
+    #out {
+      text-align: center;
+      background: #f8f9fa;
+      padding: 16px;
+      margin-top: 20px;
+      font-size: 15px;
+      color: #222;
+      max-height: 400px;
+      overflow-y: auto;
+      box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eee;
+    }
+
+    .fetch{
+      font-size: 24px;
+      vertical-align: middle;
+    }
+
+    .office-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 400px));
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .office {
+      padding: 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+      width: 400px;
+    }
+
+    .office:hover {
+      transform: translateY(-3px);
+      box-shadow: 3px 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .office strong {
+      color: #007bff;
+      font-size: 16px;
+    }
+
+    .highlight {
+      color: #007bff;
+      font-weight: 600;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══ PORTFOLIO NAVBAR INJECTION (no existing code changed) ═══ -->
+  <style>
+    :root {
+      --pf-bg: #0a0f1e;
+      --pf-accent: #00dcc8;
+      --pf-accent2: #00bcd4;
+      --pf-gold: #ffd166;
+      --pf-text: #f0f4ff;
+      --pf-muted: #8b9ab8;
+      --pf-border: rgba(0,220,200,0.18);
+      --pf-glow: rgba(0,220,200,0.18);
+    }
+    .pf-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(10,15,30,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pf-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 99999;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pf-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--pf-border);
+      background: rgba(255,255,255,0.04);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+      cursor: pointer;
+    }
+    .pf-back:hover {
+      color: var(--pf-accent);
+      border-color: var(--pf-accent);
+      background: var(--pf-glow);
+    }
+    .pf-back svg { width:14px; height:14px; fill:currentColor; }
+    .pf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pf-text);
+      letter-spacing: 0.3px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .pf-badge {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pf-accent);
+      background: var(--pf-glow);
+      border: 1px solid var(--pf-border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pf-body-pad { padding-top: 58px !important; }
+  </style>
+  <!-- ═══ END NAVBAR CSS ═══ -->
+</head>
+<body class="pf-body-pad">
+  <!-- ═══ PORTFOLIO NAVBAR ═══ -->
+  <div class="pf-navbar">
+    <a class="pf-back" href="index.html">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="pf-title">Postal PIN Finder</span>
+    <span class="pf-badge">API Fetch</span>
+  </div>
+  <!-- ═══ END NAVBAR ═══ -->
+
+  <div class="container">
+    <h2><span class="fetch"></span> Postal API Fetching</h2>
+    <input type="text" id="pin" placeholder="Enter 6-digit PIN">
+    <button onclick="fetchPincode()">Search</button>
+    <div id="out"></div>
+  </div>
+
+  <script>
+    async function fetchPincode() {
+      const pin = document.getElementById("pin").value.trim();
+      const out = document.getElementById("out");
+      out.innerHTML = "";
+
+      if (!/^[0-9]{6}$/.test(pin)) {
+        out.textContent = "Please enter a valid 6-digit PIN code.";
+        return;
+      }
+
+      out.textContent = "Fetching data... please wait.";
+
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await res.json();
+
+        if (data && data[0].Status === "Success") {
+          const offices = data[0].PostOffice;
+          out.innerHTML = `<div><strong>PIN Code:</strong> <span class="highlight">${pin}</span> — ${offices.length} Result(s) Found</div>`;
+
+          const grid = document.createElement("div");
+          grid.className = "office-grid";
+
+          offices.forEach((office) => {
+            const div = document.createElement("div");
+            div.className = "office";
+            div.innerHTML = `
+              <strong>${office.Name}</strong><br>
+              <b>District:</b> ${office.District}<br>
+              <b>Division:</b> ${office.Division}<br>
+              <b>State:</b> ${office.State}<br>
+              <b>Branch Type:</b> ${office.BranchType}<br>
+              <b>Delivery Status:</b> ${office.DeliveryStatus}
+            `;
+            grid.appendChild(div);
+          });
+
+          out.appendChild(grid);
+        } else {
+          out.textContent = "No results found for this PIN.";
+        }
+      } catch (e) {
+        out.textContent = "Error: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../../project"
+		},
+		{
+			"path": "../../Foodapp"
+		},
+		{
+			"path": "../../restaurant_ai"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "WDD"
+	}
+}
